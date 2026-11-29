@@ -1,52 +1,47 @@
-# Decision Questionnaire
+# decision-questionnaire
 
-Turn a decision you cannot make alone into a short questionnaire for the one person who can answer it.
+English · [한국어](README.ko.md)
 
-Decision Questionnaire is an agent skill, `to-questionnaire`, for Claude Code, Codex, and other coding agents. The agent does not quiz you about a subject you do not know. It asks you only about the send: who gets the questionnaire, what you need back, and by when. Then it writes questions aimed at the gap between what you know and what the recipient knows.
+Turn a decision you cannot make alone into a short questionnaire for the one person who can answer it. The `to-questionnaire` skill asks you only about the send: who gets it, what you need back, by when, and what the answers are for. Then it writes questions that person can answer without ever seeing your chat.
 
-English | [한국어](README.ko.md)
+- **You are not quizzed.** The agent does not ask you about facts only the recipient holds. It asks about the send, and looks up everything else itself.
+- **Every question stands alone.** The context a question needs goes inside it, so the answer is not another question.
+- **Reasons, not just picks.** Each choice leaves a "Why:" line. A pick without a reason is an opinion; the reason is the advice you needed.
+- **Room outside the options.** "Other", "Don't know", and "Is there an option we have not listed?" are always there.
+- **You still decide.** The questionnaire asks for advice, never for a vote or permission.
+- **The loop gets closed.** When answers come back, the agent records them and drafts a note telling the recipient what was decided.
 
-## What it prevents
+## Shape
 
-- An agent interviewing you about facts only someone else holds.
-- Compound questions that get half an answer.
-- A questionnaire full of things you could have looked up yourself.
-- Questions that make no sense outside your chat.
-- A long list where the blocking question sits at the bottom.
+```
+Recipient → Return → Gap → Draft → Check and read back → Close the loop
+```
 
-## What you get
+| Reference | Settles |
+|---|---|
+| [framing.md](skills/to-questionnaire/references/framing.md) | Who receives it, what comes back and what it is for, the settled, open, and outside frame, the time frame |
+| [questions.md](skills/to-questionnaire/references/questions.md) | The question rules, weak and better questions, live meeting mode |
+| [template.md](skills/to-questionnaire/references/template.md) | The questionnaire file itself |
+| [after.md](skills/to-questionnaire/references/after.md) | Recording the answers, deciding, and the note back to the recipient |
 
-| Feature | Advantage | Benefit |
-|---|---|---|
-| Send-only interview | Asks you who it is for, what you need back, and the deadline | You answer only what you actually know |
-| Gap filter | Drops every question you or the agent could answer | The recipient's time goes to what only they know |
-| Stand-alone questions with options | Each option says what you will do if it is chosen | Answers turn straight into decisions |
-| Async and live modes | Marks must-answer questions and time boxes for meetings | One document works by mail or around a table |
-
-## Workflow
-
-The skill follows **Recipient → Return → Gap → Draft → Check**:
-
-1. Ask who receives it and what they know.
-2. Ask what you must walk away with, and by when.
-3. Look up everything that can be looked up, and keep only the gap.
-4. Write `questionnaire-<slug>.md` in the current directory.
-5. Check that every item you need back has a question, and that every question stands alone.
+The Korean text of the skill is in [SKILL.ko.md](skills/to-questionnaire/SKILL.ko.md). The agent reads [SKILL.md](skills/to-questionnaire/SKILL.md).
 
 ## Install
 
-```sh
+Claude Code:
+
+```
+/plugin marketplace add robfold/decision-questionnaire
+/plugin install decision-questionnaire@decision-questionnaire
+```
+
+Other agents, with the [skills CLI](https://skills.sh):
+
+```
 npx skills add robfold/decision-questionnaire
 ```
 
-Or clone the repository and copy `skills/to-questionnaire` into your user skills directory:
-
-```sh
-git clone https://github.com/robfold/decision-questionnaire.git
-cd decision-questionnaire
-mkdir -p ~/.agents/skills
-cp -R skills/to-questionnaire ~/.agents/skills/
-```
+Or copy [`skills/to-questionnaire/`](skills/to-questionnaire/) into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
 
 ## Use
 
@@ -56,17 +51,22 @@ You call this skill yourself. The agent does not start it on its own.
 $to-questionnaire I need to decide the launch region, but only our client's operations lead knows the traffic and contract limits. Make a questionnaire I can send them.
 ```
 
-## Boundaries
+The skill:
 
-- No sending. It writes a file; you decide who gets it and how.
-- No interview about the subject itself. For that, use an intent interview.
-- No invented context, deadlines, or recipient knowledge.
-- No survey tooling, forms, or analytics.
+1. Asks who receives it, what you need back, by when, and what for.
+2. Looks up what it can and keeps only the gap.
+3. Writes `questionnaire-<slug>.md` in the current directory.
+4. Reads it as the recipient would and shows it to you, with each context line labelled settled, assumed, or open.
+5. When the answers arrive, records them and drafts the note back. It never sends anything.
 
 ## Sources
 
-- Matt Pocock, [`to-questionnaire`](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire) in [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT): the idea to interview the send rather than the subject, and the discovery-questionnaire shape. Redesigned here; the text is new.
+The rules come from asking one owner for decisions during a batch of skill work, checked against one book:
+
+- Andrew Harmel-Law, *Facilitating Software Architecture*, Chapter 4 "The Architecture Advice Process" and Chapter 12 "The Art of Deciding"
+
+The idea to interview the send rather than the subject started from Matt Pocock's `to-questionnaire` skill in [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT). The wording is new. [sources.md](skills/to-questionnaire/references/sources.md) lists the sections read, which rules came from something that happened, and which were set in advance.
 
 ## License
 
-MIT. Copyright (c) 2026 Matt Pocock, Copyright (c) 2026 Rob.
+[MIT](LICENSE)
