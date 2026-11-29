@@ -1,72 +1,72 @@
-# Decision Questionnaire
+# decision-questionnaire
 
-혼자 내릴 수 없는 결정을, 답을 아는 한 사람에게 보낼 짧은 질문지로 바꿉니다.
+[English](README.md) · 한국어
 
-Decision Questionnaire는 Claude Code, Codex 같은 코딩 에이전트용 스킬 `to-questionnaire`입니다. 에이전트는 내가 모르는 내용을 나에게 캐묻지 않습니다. 나에게는 보내는 일만 묻습니다. 누구에게 보내는지, 무엇을 돌려받아야 하는지, 언제까지인지입니다. 그다음 내가 아는 것과 받는 사람이 아는 것 사이의 빈틈을 겨냥해 질문을 씁니다.
+혼자 내릴 수 없는 결정을, 답을 아는 한 사람에게 보낼 짧은 질문지로 바꿉니다. `to-questionnaire` 스킬은 사용자에게 보내는 일만 묻습니다. 누가 받는지, 무엇을 돌려받아야 하는지, 언제까지인지, 답을 어디에 쓰는지입니다. 그다음 받는 사람이 대화를 보지 않고도 답할 수 있는 질문을 씁니다.
 
-[English](README.md) | 한국어
+- **사용자가 시험을 보지 않습니다.** 받는 사람만 아는 사실을 사용자에게 묻지 않습니다. 보내는 일만 묻고, 나머지는 에이전트가 직접 찾습니다.
+- **질문마다 홀로 섭니다.** 질문에 필요한 맥락은 질문 안에 넣습니다. 그래서 답 대신 되묻는 질문이 오지 않습니다.
+- **고른 답만 받지 않고 이유를 받습니다.** 선택 질문마다 "Why:" 줄을 남깁니다. 이유 없는 답은 의견이고, 필요한 것은 그 이유입니다.
+- **선택지 밖의 자리를 남깁니다.** "기타", "모름", "빠진 선택지가 있는가"를 늘 둡니다.
+- **결정은 사용자가 합니다.** 질문지는 조언을 구할 뿐, 투표나 허락을 받지 않습니다.
+- **고리를 닫습니다.** 답이 오면 에이전트가 기록하고, 무엇을 정했는지 받는 사람에게 알리는 메모 초안을 씁니다.
 
-## 막아 주는 문제
+## 생김새
 
-- 다른 사람만 아는 사실을 에이전트가 나에게 캐묻는 일
-- 질문 하나에 두 가지를 물어 답이 반만 오는 일
-- 내가 직접 찾아볼 수 있는 것까지 질문지에 넣는 일
-- 대화 밖에서는 뜻이 통하지 않는 질문
-- 결정을 막는 질문이 목록 맨 아래에 있는 일
+```
+받는 사람 → 돌려받을 것 → 빈칸 → 초안 → 점검과 다시 읽기 → 고리 닫기
+```
 
-## 무엇을 얻는가
+| 참고 문서 | 정하는 것 |
+|---|---|
+| [framing.md](skills/to-questionnaire/references/framing.md) | 받는 사람, 돌려받을 것과 쓰임새, 정해짐·열림·밖의 틀, 시간의 틀 |
+| [questions.md](skills/to-questionnaire/references/questions.md) | 질문 규칙, 약한 질문과 나은 질문, 회의 방식 |
+| [template.md](skills/to-questionnaire/references/template.md) | 질문지 파일 양식 |
+| [after.md](skills/to-questionnaire/references/after.md) | 답 기록, 결정, 받는 사람에게 보내는 메모 |
 
-| 제공 기능 | 작동 방식 | 얻는 이점 |
-|---|---|---|
-| 보내는 일만 묻는 인터뷰 | 받는 사람, 돌려받을 것, 마감만 묻습니다 | 내가 실제로 아는 것만 답합니다 |
-| 빈틈 거르기 | 나나 에이전트가 답할 수 있는 질문을 뺍니다 | 받는 사람의 시간이 그 사람만 아는 것에 쓰입니다 |
-| 혼자 읽혀도 되는 선택지 질문 | 선택지마다 그것을 고르면 무엇을 할지 적습니다 | 답이 바로 결정이 됩니다 |
-| 비동기·회의 두 방식 | 회의용에는 꼭 답해야 할 질문과 시간 배분을 표시합니다 | 문서 하나를 메일로도, 회의에서도 씁니다 |
-
-## 작업 흐름
-
-**Recipient → Return → Gap → Draft → Check** 순서로 진행합니다.
-
-1. 누가 받는지, 그 사람이 무엇을 아는지 묻습니다.
-2. 무엇을 돌려받아야 하는지, 언제까지인지 묻습니다.
-3. 찾아볼 수 있는 것은 모두 찾아보고, 빈틈만 남깁니다.
-4. 현재 디렉터리에 `questionnaire-<slug>.md`를 씁니다.
-5. 돌려받을 항목마다 질문이 있는지, 질문마다 혼자 읽혀도 뜻이 통하는지 확인합니다.
+스킬의 한국어 전문은 [SKILL.ko.md](skills/to-questionnaire/SKILL.ko.md)에 있습니다. 에이전트는 [SKILL.md](skills/to-questionnaire/SKILL.md)를 읽습니다.
 
 ## 설치
 
-```sh
+Claude Code:
+
+```
+/plugin marketplace add robfold/decision-questionnaire
+/plugin install decision-questionnaire@decision-questionnaire
+```
+
+다른 에이전트는 [skills CLI](https://skills.sh)로 설치합니다.
+
+```
 npx skills add robfold/decision-questionnaire
 ```
 
-또는 저장소를 복제하고 `skills/to-questionnaire`를 사용자 skills 디렉터리로 복사합니다.
+또는 [`skills/to-questionnaire/`](skills/to-questionnaire/) 폴더를 에이전트의 스킬 폴더에 복사합니다. Claude Code는 `~/.claude/skills/`입니다.
 
-```sh
-git clone https://github.com/robfold/decision-questionnaire.git
-cd decision-questionnaire
-mkdir -p ~/.agents/skills
-cp -R skills/to-questionnaire ~/.agents/skills/
-```
+## 쓰는 법
 
-## 사용
-
-이 스킬은 직접 불러야 합니다. 에이전트가 스스로 시작하지 않습니다.
+이 스킬은 사용자가 직접 부릅니다. 에이전트가 스스로 시작하지 않습니다.
 
 ```text
-$to-questionnaire 출시 지역을 정해야 하는데, 트래픽과 계약 한도는 고객사 운영 책임자만 알아. 그분께 보낼 질문지를 만들어 줘.
+$to-questionnaire 출시 지역을 정해야 하는데, 트래픽과 계약 조건은 고객사 운영 책임자만 알아. 그 사람에게 보낼 질문지를 만들어줘.
 ```
 
-## 경계
+스킬이 하는 일은 다음과 같습니다.
 
-- 보내지 않습니다. 파일만 씁니다. 누구에게 어떻게 보낼지는 사용자가 정합니다.
-- 주제 자체를 묻는 인터뷰는 하지 않습니다. 그 일은 의도 인터뷰 스킬이 맡습니다.
-- 맥락, 마감, 받는 사람이 아는 것을 지어내지 않습니다.
-- 설문 도구, 폼, 통계 기능을 만들지 않습니다.
+1. 누가 받는지, 무엇을 돌려받아야 하는지, 언제까지인지, 어디에 쓰는지 묻습니다.
+2. 찾을 수 있는 것은 찾고, 빈칸만 남깁니다.
+3. 현재 폴더에 `questionnaire-<slug>.md`를 씁니다.
+4. 받는 사람의 눈으로 읽고 사용자에게 보여 줍니다. 맥락 줄마다 정해짐, 가정, 열림 꼬리표를 답니다.
+5. 답이 오면 기록하고 돌려보낼 메모 초안을 씁니다. 아무것도 직접 보내지 않습니다.
 
 ## 출처
 
-- Matt Pocock의 MIT 프로젝트 [`mattpocock/skills`](https://github.com/mattpocock/skills)에 있는 [`to-questionnaire`](https://github.com/mattpocock/skills/tree/main/skills/productivity/to-questionnaire) 스킬을 다시 설계했습니다. "주제가 아니라 보내는 일을 묻는다"는 생각과 탐색용 질문지 형식을 가져왔습니다. 문장은 새로 썼습니다.
+규칙은 스킬 작업 묶음 동안 오너 한 사람에게 결정을 물으면서 정했고, 책 한 권과 대조했습니다.
+
+- Andrew Harmel-Law, *Facilitating Software Architecture*, 4장 "The Architecture Advice Process", 12장 "The Art of Deciding"
+
+주제가 아니라 보내는 일을 묻는다는 생각은 Matt Pocock의 [`mattpocock/skills`](https://github.com/mattpocock/skills)(MIT)에 있는 `to-questionnaire` 스킬에서 출발했습니다. 문장은 새로 썼습니다. 읽은 절, 실제로 겪은 일에서 나온 규칙, 미리 정한 규칙은 [sources.ko.md](skills/to-questionnaire/references/sources.ko.md)에 있습니다.
 
 ## 라이선스
 
-MIT. Copyright (c) 2026 Matt Pocock, Copyright (c) 2026 Rob.
+[MIT](LICENSE)
