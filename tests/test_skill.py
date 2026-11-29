@@ -5,7 +5,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = ROOT / "skills" / "to-questionnaire"
+SKILL_DIR = ROOT / "skills" / "ask-the-decider"
 SKILL = SKILL_DIR / "SKILL.md"
 SKILL_KO = SKILL_DIR / "SKILL.ko.md"
 REFS = SKILL_DIR / "references"
@@ -33,11 +33,11 @@ def frontmatter(text):
     return match.group(1) if match else None
 
 
-class ToQuestionnaireSkillTest(unittest.TestCase):
+class AskTheDeciderSkillTest(unittest.TestCase):
     def test_frontmatter_is_discoverable_and_user_invoked(self):
         meta = frontmatter(read(SKILL))
         self.assertIsNotNone(meta)
-        self.assertRegex(meta, r"(?m)^name: to-questionnaire$")
+        self.assertRegex(meta, r"(?m)^name: ask-the-decider$")
         self.assertRegex(meta, r"(?m)^disable-model-invocation: true$")
         description = re.search(r"(?m)^description: (.+)$", meta).group(1)
         self.assertIn("Use when", description)
@@ -103,8 +103,8 @@ class ToQuestionnaireSkillTest(unittest.TestCase):
 
     def test_ui_metadata_is_explicit_only(self):
         text = read(OPENAI_YAML)
-        self.assertIn('display_name: "To Questionnaire"', text)
-        self.assertIn("$to-questionnaire", text)
+        self.assertIn('display_name: "Ask the Decider"', text)
+        self.assertIn("$ask-the-decider", text)
         self.assertIn("allow_implicit_invocation: false", text)
 
     def test_skill_stays_small(self):
@@ -115,7 +115,7 @@ class KoreanTextTest(unittest.TestCase):
     def test_skill_ko_mirrors_skill(self):
         english, korean = read(SKILL), read(SKILL_KO)
         self.assertIsNone(frontmatter(korean))
-        self.assertTrue(korean.startswith("# To Questionnaire (한국어)"))
+        self.assertTrue(korean.startswith("# Ask the Decider (한국어)"))
         self.assertIn("[SKILL.md](SKILL.md)", korean)
         for level in (2, 3):
             self.assertEqual(len(headings(english, level)), len(headings(korean, level)), level)
@@ -159,12 +159,12 @@ class PublicSurfaceTest(unittest.TestCase):
     def test_plugin_manifests(self):
         plugin = json.loads(read(PLUGIN))
         market = json.loads(read(MARKET))
-        self.assertEqual(plugin["name"], "decision-questionnaire")
-        self.assertEqual(plugin["version"], "0.2.0")
+        self.assertEqual(plugin["name"], "ask-the-decider")
+        self.assertEqual(plugin["version"], "0.3.0")
         self.assertEqual(plugin["license"], "MIT")
-        self.assertEqual(plugin["repository"], "https://github.com/robfold/decision-questionnaire")
-        self.assertEqual(market["name"], "decision-questionnaire")
-        self.assertEqual(market["plugins"][0]["name"], "decision-questionnaire")
+        self.assertEqual(plugin["repository"], "https://github.com/robfold/ask-the-decider")
+        self.assertEqual(market["name"], "ask-the-decider")
+        self.assertEqual(market["plugins"][0]["name"], "ask-the-decider")
         self.assertEqual(market["plugins"][0]["source"], "./")
 
     def test_readmes_share_the_promise_and_install_paths(self):
@@ -172,12 +172,24 @@ class PublicSurfaceTest(unittest.TestCase):
         self.assertIn("decision you cannot make alone", english)
         self.assertIn("혼자 내릴 수 없는 결정", korean)
         for text in (english, korean):
-            self.assertIn("/plugin marketplace add robfold/decision-questionnaire", text)
-            self.assertIn("/plugin install decision-questionnaire@decision-questionnaire", text)
-            self.assertIn("npx skills add robfold/decision-questionnaire", text)
+            self.assertIn("/plugin marketplace add robfold/ask-the-decider", text)
+            self.assertIn("/plugin install ask-the-decider@ask-the-decider", text)
+            self.assertIn("npx skills add robfold/ask-the-decider", text)
             self.assertIn("SKILL.ko.md", text)
-            self.assertIn("$to-questionnaire", text)
+            self.assertIn("$ask-the-decider", text)
             self.assertIn("mattpocock/skills", text)
+
+    def test_old_names_stay_out(self):
+        old_names = ("to-questionnaire", "decision-questionnaire", "grill-plan", "shared-language")
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts or "tests" in path.parts or path.suffix == ".pyc":
+                continue
+            text = path.read_text(encoding="utf-8")
+            if path.name.startswith("sources"):
+                text = re.sub(r"## Upstream.*?(?=\n## |\Z)", "", text, flags=re.S)
+            for old in old_names:
+                for pattern in ("$" + old, "skills/" + old, "robfold/" + old, "name: " + old, old + "@"):
+                    self.assertNotIn(pattern, text, f"{path.relative_to(ROOT)}: {pattern}")
 
     def test_license_is_mit_and_rob_owned(self):
         text = read(LICENSE)

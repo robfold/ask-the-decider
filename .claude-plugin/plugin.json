@@ -1,10 +1,10 @@
 {
-  "name": "decision-questionnaire",
-  "version": "0.2.0",
+  "name": "ask-the-decider",
+  "version": "0.3.0",
   "description": "Turn a decision you cannot make alone into a short questionnaire for the one person who can answer it.",
   "author": {
     "name": "Rob"
   },
   "license": "MIT",
-  "repository": "https://github.com/robfold/decision-questionnaire"
+  "repository": "https://github.com/robfold/ask-the-decider"
 }
