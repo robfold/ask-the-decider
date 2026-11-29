@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "decision-questionnaire",
+  "name": "ask-the-decider",
   "description": "Ask the user only about the send, then write stand-alone questions that pull the reason, not just the pick, out of one recipient.",
   "owner": {
     "name": "Rob"
   },
   "plugins": [
     {
-      "name": "decision-questionnaire",
-      "description": "The to-questionnaire skill: recipient and return, gap filter, stand-alone questions with options and a Why line, live meeting mode, and closing the loop.",
+      "name": "ask-the-decider",
+      "description": "The ask-the-decider skill: recipient and return, gap filter, stand-alone questions with options and a Why line, live meeting mode, and closing the loop.",
       "source": "./",
       "category": "productivity"
     }

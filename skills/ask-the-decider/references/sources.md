@@ -36,5 +36,5 @@ Matt Pocock, [`to-questionnaire`](https://github.com/mattpocock/skills/tree/main
 ## Related skills
 
 - [intent-interview](https://github.com/robfold/intent-interview): finds out what the user wants, when the user is the one who knows.
-- [shared-language](https://github.com/robfold/shared-language): `grill-plan` stress-tests a plan that is already clear.
+- [one-word-one-thing](https://github.com/robfold/one-word-one-thing): `poke-holes` stress-tests a plan that is already clear.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): records the decision once the answers are in.

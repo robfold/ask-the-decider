@@ -1,8 +1,10 @@
-# decision-questionnaire
+# ask-the-decider
 
 English · [한국어](README.ko.md)
 
-Turn a decision you cannot make alone into a short questionnaire for the one person who can answer it. The `to-questionnaire` skill asks you only about the send: who gets it, what you need back, by when, and what the answers are for. Then it writes questions that person can answer without ever seeing your chat.
+Formerly `decision-questionnaire`.
+
+Turn a decision you cannot make alone into a short questionnaire for the one person who can answer it. The `ask-the-decider` skill asks you only about the send: who gets it, what you need back, by when, and what the answers are for. Then it writes questions that person can answer without ever seeing your chat.
 
 - **You are not quizzed.** The agent does not ask you about facts only the recipient holds. It asks about the send, and looks up everything else itself.
 - **Every question stands alone.** The context a question needs goes inside it, so the answer is not another question.
@@ -19,36 +21,36 @@ Recipient → Return → Gap → Draft → Check and read back → Close the loo
 
 | Reference | Settles |
 |---|---|
-| [framing.md](skills/to-questionnaire/references/framing.md) | Who receives it, what comes back and what it is for, the settled, open, and outside frame, the time frame |
-| [questions.md](skills/to-questionnaire/references/questions.md) | The question rules, weak and better questions, live meeting mode |
-| [template.md](skills/to-questionnaire/references/template.md) | The questionnaire file itself |
-| [after.md](skills/to-questionnaire/references/after.md) | Recording the answers, deciding, and the note back to the recipient |
+| [framing.md](skills/ask-the-decider/references/framing.md) | Who receives it, what comes back and what it is for, the settled, open, and outside frame, the time frame |
+| [questions.md](skills/ask-the-decider/references/questions.md) | The question rules, weak and better questions, live meeting mode |
+| [template.md](skills/ask-the-decider/references/template.md) | The questionnaire file itself |
+| [after.md](skills/ask-the-decider/references/after.md) | Recording the answers, deciding, and the note back to the recipient |
 
-The Korean text of the skill is in [SKILL.ko.md](skills/to-questionnaire/SKILL.ko.md). The agent reads [SKILL.md](skills/to-questionnaire/SKILL.md).
+The Korean text of the skill is in [SKILL.ko.md](skills/ask-the-decider/SKILL.ko.md). The agent reads [SKILL.md](skills/ask-the-decider/SKILL.md).
 
 ## Install
 
 Claude Code:
 
 ```
-/plugin marketplace add robfold/decision-questionnaire
-/plugin install decision-questionnaire@decision-questionnaire
+/plugin marketplace add robfold/ask-the-decider
+/plugin install ask-the-decider@ask-the-decider
 ```
 
 Other agents, with the [skills CLI](https://skills.sh):
 
 ```
-npx skills add robfold/decision-questionnaire
+npx skills add robfold/ask-the-decider
 ```
 
-Or copy [`skills/to-questionnaire/`](skills/to-questionnaire/) into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
+Or copy [`skills/ask-the-decider/`](skills/ask-the-decider/) into your agent's skills folder (for Claude Code, `~/.claude/skills/`).
 
 ## Use
 
 You call this skill yourself. The agent does not start it on its own.
 
 ```text
-$to-questionnaire I need to decide the launch region, but only our client's operations lead knows the traffic and contract limits. Make a questionnaire I can send them.
+$ask-the-decider I need to decide the launch region, but only our client's operations lead knows the traffic and contract limits. Make a questionnaire I can send them.
 ```
 
 The skill:
@@ -65,7 +67,7 @@ The rules come from asking one owner for decisions during a batch of skill work,
 
 - Andrew Harmel-Law, *Facilitating Software Architecture*, Chapter 4 "The Architecture Advice Process" and Chapter 12 "The Art of Deciding"
 
-The idea to interview the send rather than the subject started from Matt Pocock's `to-questionnaire` skill in [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT). The wording is new. [sources.md](skills/to-questionnaire/references/sources.md) lists the sections read, which rules came from something that happened, and which were set in advance.
+The idea to interview the send rather than the subject started from Matt Pocock's `to-questionnaire` skill in [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT). The wording is new. [sources.md](skills/ask-the-decider/references/sources.md) lists the sections read, which rules came from something that happened, and which were set in advance.
 
 ## License
 
