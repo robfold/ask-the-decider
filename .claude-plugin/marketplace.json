@@ -1,5 +1,5 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ask-the-decider",
   "description": "Ask the user only about the send, then write stand-alone questions that pull the reason, not just the pick, out of one recipient.",
   "owner": {
