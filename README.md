@@ -61,6 +61,12 @@ The skill:
 4. Reads it as the recipient would and shows it to you, with each context line labelled settled, assumed, or open.
 5. When the answers arrive, records them and drafts the note back. It never sends anything.
 
+## Testing
+
+```sh
+python3 -m unittest discover -s tests
+```
+
 ## Sources
 
 The rules come from asking one owner for decisions during a batch of skill work, checked against one book:
