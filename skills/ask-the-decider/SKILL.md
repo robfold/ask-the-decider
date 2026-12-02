@@ -1,6 +1,6 @@
 ---
 name: ask-the-decider
-description: Turn a decision the user cannot make alone into a short Markdown questionnaire for the one person who holds the missing facts or choices, answerable async or live in a meeting. Use when a client, domain expert, manager, or vendor must answer before the user can decide, and the user wants the questions written down. Korean triggers "질문지 만들어", "이 사람한테 물어볼 거 정리해", "미팅 전에 질문 목록 뽑아", "답 받아야 할 것 문서로". For finding out what the user wants, use intent-interview; to stress-test a plan that is already clear, use poke-holes.
+description: Turn a decision the user cannot make alone into a short Markdown questionnaire for the one person who holds the missing facts or choices, answerable async or live in a meeting. Use when a client, domain expert, manager, or vendor must answer before the user can decide, and the user wants the questions written down. Korean triggers "질문지 만들어", "이 사람한테 물어볼 거 정리해", "미팅 전에 질문 목록 뽑아", "답 받아야 할 것 문서로". If the user holds the answer, ask them directly. To stress-test a plan that is already clear, use poke-holes.
 disable-model-invocation: true
 ---
 

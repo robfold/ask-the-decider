@@ -35,6 +35,7 @@ def frontmatter(text):
 
 class AskTheDeciderSkillTest(unittest.TestCase):
     def test_frontmatter_is_discoverable_and_user_invoked(self):
+        """Given the skill metadata, when Claude reads the description, then it can distinguish a direct question from a questionnaire."""
         meta = frontmatter(read(SKILL))
         self.assertIsNotNone(meta)
         self.assertRegex(meta, r"(?m)^name: ask-the-decider$")
@@ -42,7 +43,7 @@ class AskTheDeciderSkillTest(unittest.TestCase):
         description = re.search(r"(?m)^description: (.+)$", meta).group(1)
         self.assertIn("Use when", description)
         self.assertIn("Korean triggers", description)
-        self.assertIn("intent-interview", description)
+        self.assertIn("ask them directly", description)
         self.assertNotIn(": ", description)
         self.assertNotIn("TODO", read(SKILL))
 

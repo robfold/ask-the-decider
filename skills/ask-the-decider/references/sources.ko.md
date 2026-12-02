@@ -37,6 +37,5 @@ Matt Pocock, [`mattpocock/skills`](https://github.com/mattpocock/skills)의 [`to
 
 ## 이웃 스킬
 
-- [intent-interview](https://github.com/robfold/intent-interview): 답을 아는 사람이 사용자 자신일 때, 사용자가 무엇을 원하는지 찾는다.
 - [one-word-one-thing](https://github.com/robfold/one-word-one-thing): `poke-holes`이 이미 분명한 계획을 질문으로 시험한다.
 - [architecture-decisions](https://github.com/robfold/architecture-decisions): 답이 모인 뒤 결정을 기록한다.
